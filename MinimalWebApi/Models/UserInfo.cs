@@ -1,4 +1,4 @@
-﻿namespace MinimalWebApi.Models;
+﻿namespace nienull_MinimalWebApi.Models;
 
 public class UserInfo
 {

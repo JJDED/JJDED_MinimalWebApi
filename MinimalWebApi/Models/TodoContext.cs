@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace MinimalWebApi.Models;
+namespace nienull_MinimalWebApi.Models;
 
 public partial class TodoContext : DbContext
 {

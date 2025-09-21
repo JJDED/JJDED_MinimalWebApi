@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using MinimalWebApi.Data;
-using MinimalWebApi.Models;
+using nienull_MinimalWebApi.Data;
+using nienull_MinimalWebApi.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -78,7 +78,7 @@ app.UseCors("CorsPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapPost("/register", async ([FromBody] MinimalWebApi.Models.UserInfo model, UserManager<IdentityUser> userManager) =>
+app.MapPost("/register", async ([FromBody] nienull_MinimalWebApi.Models.UserInfo model, UserManager<IdentityUser> userManager) =>
 {
     var user = new IdentityUser { UserName = model.Email, Email = model.Email };
     var result = await userManager.CreateAsync(user, model.Password);
@@ -88,7 +88,7 @@ app.MapPost("/register", async ([FromBody] MinimalWebApi.Models.UserInfo model, 
     return Results.BadRequest(result.Errors);
 });
 
-app.MapPost("/login", async ([FromBody] MinimalWebApi.Models.UserInfo model, UserManager<IdentityUser> userManager) =>
+app.MapPost("/login", async ([FromBody] nienull_MinimalWebApi.Models.UserInfo model, UserManager<IdentityUser> userManager) =>
 {
     var user = await userManager.FindByEmailAsync(model.Email);
     if (user != null && await userManager.CheckPasswordAsync(user, model.Password))
@@ -149,7 +149,7 @@ app.MapPost("/encryptor", (string[] data, TodoContext todoContext) =>
         // Save to database
         var logInUserId = todoContext.Cprs.FirstOrDefault(x => x.User == logInUserName).Id;
 
-        var todo = new MinimalWebApi.Models.Todolist
+        var todo = new nienull_MinimalWebApi.Models.Todolist
         {
             UserId = logInUserId,
             Item = encryptedDataAsString

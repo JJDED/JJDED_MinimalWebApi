@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace MinimalWebApi.Models;
+namespace nienull_MinimalWebApi.Models;
 
 public partial class Cpr
 {
